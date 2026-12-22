@@ -1,6 +1,7 @@
 package com.mystie.sbb.question;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import com.mystie.sbb.answer.Answer;
@@ -33,4 +34,10 @@ public class Question
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
     private List<Answer> answerList;
+    
+    public String getformattedCreateDate()
+    {
+        return this.createDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
 }
+

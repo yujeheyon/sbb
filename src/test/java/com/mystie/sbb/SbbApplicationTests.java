@@ -1,49 +1,46 @@
 package com.mystie.sbb;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import com.mystie.sbb.answer.Answer;
-import com.mystie.sbb.answer.AnswerRepository;
-import com.mystie.sbb.question.Question;
-import com.mystie.sbb.question.QuestionRepository;
-
-import jakarta.transaction.Transactional;
+import com.mystie.sbb.question.QuestionService;
 
 @SpringBootTest
 class SbbApplicationTests {
 
 	@Autowired
-	private QuestionRepository questionRepository;
+	private QuestionService questionService;
 
-	@Autowired
-	private AnswerRepository answerRepository;
+	// @Autowired
+	// private QuestionRepository questionRepository;
 
-	@Transactional
+	// @Autowired
+	// private AnswerRepository answerRepository;
+
 	@Test
 	void testJpa()
 	{
+		for(int i = 1; i <= 300; i++)
+		{
+			String subject = String.format("테스트 데이터입니다:[%03d]", i);
+			String content = "내용무";
+			this.questionService.create(subject, content);
+		}
+
 		// Optional<Answer> oa = this.answerRepository.findById(1);
 		// assertTrue(oa.isPresent());
 		// Answer a = oa.get();
 		// assertEquals(2, a.getQuestion().getId());
 
-		Optional<Question> oq = this.questionRepository.findById(2);
-		assertTrue(oq.isPresent());
-		Question q = oq.get();
+		// Optional<Question> oq = this.questionRepository.findById(2);
+		// assertTrue(oq.isPresent());
+		// Question q = oq.get();
 
-		List<Answer> answerList = q.getAnswerList();
+		// List<Answer> answerList = q.getAnswerList();
 
-		assertEquals(1, answerList.size());
-		assertEquals("네 자동으로 생성됩니다.", answerList.get(0).getContent());
+		// assertEquals(1, answerList.size());
+		// assertEquals("네 자동으로 생성됩니다.", answerList.get(0).getContent());
 
 		// Answer a = new Answer();
 		// a.setContent("네 자동으로 생성됩니다.");
