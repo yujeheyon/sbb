@@ -29,6 +29,9 @@
                             <a href="${ctx}/question/detail/${question.id}">
                                 <c:out value="${question.subject}" />
                             </a>
+                            <c:if test="${fn:length(question.answerList) > 0}">
+                                <span class="text-danger small ms-2">[${fn:length(question.answerList)}]</span>
+                            </c:if>
                         </td>
                         <td>${question.formattedCreateDate}</td>
                     </tr>
