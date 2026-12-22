@@ -47,8 +47,6 @@ public class QuestionController
     @PostMapping("/create")
     public String questionCreate(@Valid QuestionForm questionForm, BindingResult bindingResult)
     {
-        System.out.println("검증 오류 여부: " + bindingResult.hasErrors());
-        System.out.println("검증 오류 개수: " + bindingResult.getErrorCount());
         if(bindingResult.hasErrors())
         {
             return "question_form";
