@@ -24,7 +24,7 @@
             <tbody>
                 <c:forEach var="question" items="${paging.content}" varStatus="loop">
                     <tr>
-                        <td>${loop.count}</td>
+                        <td>${paging.totalElements - (paging.number * paging.size) - loop.index}</td>
                         <td>
                             <a href="${ctx}/question/detail/${question.id}">
                                 <c:out value="${question.subject}" />
@@ -35,6 +35,24 @@
                 </c:forEach>
             </tbody>
         </table>
+        <c:if test="${!paging.isEmpty()}">
+            <ul class="pagination justify-content-center">
+                <li class="page-item ${!paging.hasPrevious() ? 'disabled' : ''}">
+                    <a class="page-link" href="?page=${paging.number - 1}"><span>이전</span></a>
+                </li>
+                <c:forEach var="page" begin="0" end="${paging.totalPages - 1}">
+                    <c:if test="${page >= (paging.number / 5) * 5 and page <= (paging.number / 5) * 5 + 5}">
+                        <li class="page-item ${page == paging.number ? 'active' : ''}">
+                            <a class="page-link" href="?page=${page}">${page + 1}</a>
+                        </li>
+                    </c:if>
+                </c:forEach>
+                <li class="page-item ${!paging.hasNext() ? 'disabled' : ''}">
+                    <a class="page-link" href="?page=${paging.number + 1}"><span>다음</span></a>
+                </li>
+            </ul>
+        </c:if>
+
         <a href="${ctx}/question/create" class="btn btn-outline-dark">질문 등록하기</a>
     </div>
 </body>
