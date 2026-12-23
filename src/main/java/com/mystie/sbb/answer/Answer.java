@@ -1,6 +1,7 @@
 package com.mystie.sbb.answer;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import com.mystie.sbb.question.Question;
 import com.mystie.sbb.user.SiteUser;
@@ -33,4 +34,9 @@ public class Answer
 
     @ManyToOne
     private SiteUser author;
+
+     public String getformattedCreateDate()
+    {
+        return this.createDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
 }

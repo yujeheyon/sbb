@@ -11,22 +11,28 @@
 <%@ include file="header.jsp" %>
     <table class="table">
         <thead class="table-dark">
-            <tr>
+            <tr class="text-center">
                 <th>번호</th>
-                <th>제목</th>
+                <th style="width:50%; text-align: left;">제목</th>
+                <th>글쓴이</th>
                 <th>작성일시</th>
             </tr>
         </thead>
         <tbody>
             <c:forEach var="question" items="${paging.content}" varStatus="loop">
-                <tr>
+                <tr class="text-center">
                     <td>${paging.totalElements - (paging.number * paging.size) - loop.index}</td>
-                    <td>
+                    <td class="text-start">
                         <a href="${ctx}/question/detail/${question.id}">
                             <c:out value="${question.subject}" />
                         </a>
                         <c:if test="${fn:length(question.answerList) > 0}">
                             <span class="text-danger small ms-2">[${fn:length(question.answerList)}]</span>
+                        </c:if>
+                    </td>
+                    <td>
+                        <c:if test="${question.author != null}">
+                            <c:out value="${question.author.username}" />
                         </c:if>
                     </td>
                     <td>${question.formattedCreateDate}</td>
