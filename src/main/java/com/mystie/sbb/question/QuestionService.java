@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.mystie.sbb.DataNotFoundException;
+import com.mystie.sbb.user.SiteUser;
 
 import lombok.RequiredArgsConstructor;
 
@@ -46,11 +47,12 @@ public class QuestionService
         }
     }
 
-    public void create(String subject, String content)
+    public void create(String subject, String content, SiteUser user)
     {
         Question q = new Question();
         q.setSubject(subject);
         q.setContent(content);
+        q.setAuthor(user);
         q.setCreateDate(LocalDateTime.now());
         this.questionRepository.save(q);
     }

@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import com.mystie.sbb.answer.Answer;
+import com.mystie.sbb.user.SiteUser;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -12,6 +13,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
@@ -39,5 +41,8 @@ public class Question
     {
         return this.createDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
     }
+
+    @ManyToOne
+    private SiteUser author;
 }
 
