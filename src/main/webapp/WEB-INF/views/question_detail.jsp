@@ -17,6 +17,12 @@
                 <c:out value="${question.content}" />
             </div>
             <div class="d-flex justify-content-end">
+                <c:if test="${question.modifyDate != null}">
+                    <div class="badge bg-light text-dark p-2 text-start mx-3">
+                        <div class="mb-2">modified at</div>
+                        <div>${question.formattedModifyDate}</div>
+                    </div>
+                </c:if>
                 <div class="badge bg-light text-dark p-2 text-start">
                     <div class="mb-2">
                         <c:if test="${question.author != null}">
@@ -43,6 +49,12 @@
                 <c:out value="${answer.content}" />
             </div>
             <div class="d-flex justify-content-end">
+                <c:if test="${answer.modifyDate != null}">
+                    <div class="badge bg-light text-dark p-2 text-start mx-3">
+                        <div class="mb-2">modified at</div>
+                        <div>${answer.formattedModifyDate}</div>
+                    </div>
+                </c:if>
                 <div class="badge bg-light text-dark p-2 text-start">
                     <div class="mb-2">
                         <c:if test="${question.author != null}">
