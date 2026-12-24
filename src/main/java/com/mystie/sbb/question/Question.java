@@ -32,17 +32,24 @@ public class Question
 
     @Column(length = 500)
     private String content;
+    
     private LocalDateTime createDate;
+    private LocalDateTime modifyDate;
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
     private List<Answer> answerList;
+
+    @ManyToOne
+    private SiteUser author;
     
     public String getformattedCreateDate()
     {
         return this.createDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
     }
 
-    @ManyToOne
-    private SiteUser author;
+    public String getformattedModifyDate()
+    {
+        return this.modifyDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
 }
 

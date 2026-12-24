@@ -26,6 +26,12 @@
                     <div>${question.formattedCreateDate}</div>
                 </div>
             </div>
+            <div class="my-3">
+                <c:if test="${pageContext.request.userPrincipal != null and question.author != null and pageContext.request.userPrincipal.name == question.author.username}">
+                    <a href="${ctx}/question/modify/${question.id}" class="btn btn-outline-dark">수정</a>
+                    <a href="javascript:void(0);" data-uri="${ctx}/question/delete/${question.id}" class="btn btn-outline-dark delete">삭제</a>
+                </c:if>
+            </div>
         </div>
     </div>
     
@@ -46,6 +52,12 @@
                     <div>${answer.formattedCreateDate}</div>
                 </div>
             </div>
+            <div class="my-3">
+                <c:if test="${pageContext.request.userPrincipal != null and answer.author != null and pageContext.request.userPrincipal.name == answer.author.username}">
+                    <a href="${ctx}/answer/modify/${answer.id}" class="btn btn-outline-dark">수정</a>
+                    <a href="javascript:void(0);" data-uri="${ctx}/answer/delete/${answer.id}" class="btn btn-outline-dark delete">삭제</a>
+                </c:if>
+            </div>
         </div>
     </c:forEach>
 
@@ -61,4 +73,17 @@
         </sec:authorize>
         <input class="btn btn-outline-dark" type="submit" value="답변 등록">
     </form:form>
+<script type="text/javascript">
+    const delete_elements = document.getElementsByClassName("delete");
+    Array.from(delete_elements).forEach(function(element)
+    {
+        element.addEventListener('click', function()
+        {
+            if(confirm("정말로 삭제하시겠습니까?"))
+            {
+                location.href = this.dataset.uri;
+            };
+        });
+    });
+</script>
 <%@ include file="footer.jsp" %>

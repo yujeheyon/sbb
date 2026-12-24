@@ -28,6 +28,7 @@ public class Answer
     private String content;
 
     private LocalDateTime createDate;
+    private LocalDateTime modifyDate;
 
     @ManyToOne
     private Question question;
@@ -39,4 +40,10 @@ public class Answer
     {
         return this.createDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
     }
+
+    public String getformattedModifyDate()
+    {
+        return this.modifyDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
+
 }
