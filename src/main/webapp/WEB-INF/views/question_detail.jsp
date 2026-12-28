@@ -14,7 +14,7 @@
     <div class="card my-3">
         <div class="card-body">
             <div class="card-text" style="white-space: pre-line;">
-                <c:out value="${question.content}" />
+                ${commonUtil.markdown(question.content)}
             </div>
             <div class="d-flex justify-content-end">
                 <c:if test="${question.modifyDate != null}">
@@ -33,6 +33,9 @@
                 </div>
             </div>
             <div class="my-3">
+                <a href="javascript:void(0);" class="recommend btn btn-sm btn-outline-secondary" data-uri="${ctx}/question/vote/${question.id}">
+                    추천<span class="badge rounded-pill bg-success">${fn:length(question.voter)}</span>
+                </a>
                 <c:if test="${pageContext.request.userPrincipal != null and question.author != null and pageContext.request.userPrincipal.name == question.author.username}">
                     <a href="${ctx}/question/modify/${question.id}" class="btn btn-outline-dark">수정</a>
                     <a href="javascript:void(0);" data-uri="${ctx}/question/delete/${question.id}" class="btn btn-outline-dark delete">삭제</a>
@@ -44,9 +47,10 @@
     <h5 class="border-bottom my-3 py-2"><c:out value="${fn:length(question.answerList)}" />개의 답변이 있습니다.</h5>
     
     <c:forEach var="answer" items="${question.answerList}">
+        <a id="answer_${answer.id}"></a>
         <div class="card-body">
             <div class="card-text" style="white-space: pre-line;">
-                <c:out value="${answer.content}" />
+                ${commonUtil.markdown(answer.content)}
             </div>
             <div class="d-flex justify-content-end">
                 <c:if test="${answer.modifyDate != null}">
@@ -65,6 +69,9 @@
                 </div>
             </div>
             <div class="my-3">
+                <a href="javascript:void(0);" class="recommend btn btn-sm btn-outline-secondary" data-uri="${ctx}/answer/vote/${answer.id}">
+                    추천<span class="badge rounded-pill bg-success">${fn:length(answer.voter)}</span>
+                </a>
                 <c:if test="${pageContext.request.userPrincipal != null and answer.author != null and pageContext.request.userPrincipal.name == answer.author.username}">
                     <a href="${ctx}/answer/modify/${answer.id}" class="btn btn-outline-dark">수정</a>
                     <a href="javascript:void(0);" data-uri="${ctx}/answer/delete/${answer.id}" class="btn btn-outline-dark delete">삭제</a>
@@ -96,6 +103,19 @@
                 location.href = this.dataset.uri;
             };
         });
+    });
+
+    const recommend_elements = document.getElementsByClassName("recommend");
+    Array.from(recommend_elements).forEach(function(element)
+    {
+        element.addEventListener('click', function()
+        {
+           if(confirm("정말로 추천하시겠습니까?")) 
+           {
+                location.href = this.dataset.uri;
+           };
+        });
+        
     });
 </script>
 <%@ include file="footer.jsp" %>

@@ -106,6 +106,12 @@
 			<artifactId>spring-security-taglibs</artifactId>
 		</dependency>
 
+		<!-- Source: https://mvnrepository.com/artifact/org.commonmark/commonmark -->
+		<dependency>
+			<groupId>org.commonmark</groupId>
+			<artifactId>commonmark</artifactId>
+			<version>0.24.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>
